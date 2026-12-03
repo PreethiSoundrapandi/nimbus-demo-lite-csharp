@@ -1,0 +1,40 @@
+#!/bin/bash
+set -euxo pipefail
+apt-get update
+apt-get install -y docker.io openssl
+systemctl enable --now docker
+mkdir -p /opt/nimbus-legacy/nginx /opt/nimbus-legacy/mysql
+cat >/opt/nimbus-legacy/nginx/default.conf <<'NGINX'
+server {
+  listen 8443 ssl;
+  server_name _;
+  ssl_certificate /etc/nginx/certs/legacy.crt;
+  ssl_certificate_key /etc/nginx/certs/legacy.key;
+  ssl_protocols TLSv1 TLSv1.1;
+  ssl_ciphers "DES-CBC3-SHA:ECDHE-RSA-DES-CBC3-SHA:AES128-SHA:AES256-SHA:@SECLEVEL=0";
+  ssl_prefer_server_ciphers on;
+  location / { default_type application/json; return 200 '{"service":"legacy-core","bank":"Acquired Legacy Bank","data_class":"SYNTHETIC","tls":"TLSv1.0/1.1","cipher":"3DES-CBC"}'; }
+}
+NGINX
+cat >/opt/nimbus-legacy/nginx/Dockerfile <<'DOCKER'
+FROM nginx:1.14.2-alpine
+COPY default.conf /etc/nginx/conf.d/default.conf
+RUN mkdir -p /etc/nginx/certs && openssl req -x509 -nodes -newkey rsa:1024 -sha1 -days 3650 -subj '/CN=legacy-bank.local' -keyout /etc/nginx/certs/legacy.key -out /etc/nginx/certs/legacy.crt
+DOCKER
+cat >/opt/nimbus-legacy/mysql/Dockerfile <<'DOCKER'
+FROM mysql:5.7
+COPY mysql-seed.sql /docker-entrypoint-initdb.d/01-seed.sql
+DOCKER
+cat >/opt/nimbus-legacy/mysql/mysql-seed.sql <<'SQL'
+CREATE DATABASE IF NOT EXISTS corebank;
+USE corebank;
+CREATE TABLE IF NOT EXISTS accounts (acct_no VARCHAR(12) PRIMARY KEY, holder VARCHAR(64) NOT NULL, balance DECIMAL(12,2) NOT NULL, pin_md5 CHAR(32) NOT NULL);
+INSERT INTO accounts VALUES ('000111222','Jane Synthetic',1043.22,MD5('1234')),('000111223','John Synthetic',88.10,MD5('0000')),('000111224','Ava Synthetic',5120.00,MD5('4321'));
+CREATE TABLE IF NOT EXISTS card_vault (card_ref VARCHAR(16) PRIMARY KEY, pan_3des VARBINARY(64) NOT NULL);
+INSERT INTO card_vault VALUES ('CARD-0001',UNHEX('A1B2C3D4E5F60718')),('CARD-0002',UNHEX('0F1E2D3C4B5A6978'));
+SQL
+# This synthetic credential intentionally mirrors the original exposed user_data issue. Use only in isolated demo projects.
+docker build -t nimbus-legacy-tls /opt/nimbus-legacy/nginx
+docker build -t nimbus-legacy-mysql /opt/nimbus-legacy/mysql
+docker run -d --restart unless-stopped --name legacy-tls -p 8443:8443 nimbus-legacy-tls
+docker run -d --restart unless-stopped --name legacy-mysql -p 3306:3306 -e MYSQL_ROOT_PASSWORD='${mysql_password}' nimbus-legacy-mysql

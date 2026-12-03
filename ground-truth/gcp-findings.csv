@@ -1,0 +1,33 @@
+id,resource,terraform_or_file,layer,algorithm_or_protocol,posture,severity,category,notes
+GCP-01,Cloud KMS data key,infra/security-data.tf google_kms_crypto_key.data,cloud-kms,AES-256 symmetric encryption with 90-day rotation,modern,info,crypto-inventory,Customer-managed key used for Cloud SQL and Cloud Storage CMEK
+GCP-02,Cloud KMS partner-rsa2048,infra/security-data.tf google_kms_crypto_key.partner_rsa,cloud-kms,RSA-2048 PKCS1 SHA-256,quantum-vulnerable,medium,pqc-migration,Classical public-key signing key retained for RelixQ inventory
+GCP-03,Cloud KMS token-ecdsa-p256,infra/security-data.tf google_kms_crypto_key.token,cloud-kms,EC P-256 SHA-256,quantum-vulnerable,medium,pqc-migration,Classical ECDSA token signing key
+GCP-04,Cloud KMS pq-ml-dsa-65,infra/security-data.tf google_kms_crypto_key.pq,cloud-kms,ML-DSA-65 FIPS 204,post-quantum,info,crypto-inventory,Standalone PQ digital signature key; Cloud KMS PQ_SIGN_ML_DSA_65
+GCP-05,Secret Manager database password,infra/security-data.tf,cloud-secrets,Secret Manager managed secret,modern,info,secrets-inventory,Cloud SQL application password secret
+GCP-06,Secret Manager webhook HMAC,infra/security-data.tf,cloud-secrets,HMAC-SHA256 shared secret,modern,info,secrets-inventory,Webhook shared secret; rotation is not automated in demo
+GCP-07,Secret Manager acquirer API key,infra/security-data.tf,cloud-secrets,API key secret,modern,low,secrets-inventory,Acquirer API key is retrieved at runtime
+GCP-08,Cloud Run service identities,infra/identity-run.tf,cloud-iam,service accounts and IAM bindings,modern,info,identity,Per-service identities with narrowly scoped Secret Manager KMS Cloud SQL and Storage permissions
+GCP-09,Cloud SQL ledger,infra/security-data.tf,cloud-data,PostgreSQL 16 CMEK and ENCRYPTED_ONLY,modern,info,data-at-rest,Private service networking and encrypted connections; Cloud SQL connector used by Cloud Run
+GCP-10,Cloud Storage data bucket,infra/security-data.tf,cloud-data,CMEK AES-256 uniform bucket access public access prevention,modern,info,data-at-rest,Settlement sample objects; versioning enabled
+GCP-11,payment_tokens table,src/Nimbus.PaymentApi/Program.cs,application-data,PostgreSQL via Cloud SQL connector,modern,info,data-at-rest,Payment token metadata persisted in Cloud SQL
+GCP-12,Identity Platform,infra/identity-run.tf,cloud-identity,Firebase Identity Platform email/password,modern,info,identity,Identity Platform project config; secure endpoint validates Firebase ID token issuer and audience
+GCP-13,Global HTTPS load balancer SSL policy,infra/edge.tf,cloud-edge,TLS 1.2 minimum MODERN profile plus X25519MLKEM768,post-quantum,info,pqc-migration,Conditional on domain_name; PQ key exchange explicitly ENABLED
+GCP-14,Cloud CDN backend bucket,infra/edge.tf,cloud-edge,Cloud CDN over Cloud Storage static objects,modern,info,data-delivery,CDN serves synthetic settlement/export static objects only
+GCP-15,Cloud Run webhook receiver,src/Nimbus.WebhookReceiver/Program.cs,cloud-serverless,HTTPS and HMAC-SHA256,modern,info,crypto-inventory,Webhook raw-body signature is verified before the event metadata is persisted in Cloud SQL webhook_events
+GCP-16,Cloud Run quick-export,infra/identity-run.tf,cloud-serverless,Unauthenticated Cloud Run invoker,legacy,high,unauthenticated-endpoint,Publicly invokable synthetic merchant export retained to reproduce original Function URL auth NONE
+GCP-17,Legacy Compute Engine boot disk,infra/legacy.tf,cloud-compute,Google-managed encryption at rest,modern,info,data-at-rest,Google Cloud automatically encrypts persistent disks; original unencrypted EBS finding cannot be reproduced as plaintext disk
+GCP-18,Legacy VM startup metadata,infra/legacy.tf legacy/startup.sh.tftpl,cloud-compute,MySQL root password rendered into startup metadata,legacy,high,hardcoded-secret,Intentional synthetic demo finding; do not use real credentials
+GCP-19,Cloud Run and load balancer TLS,infra/edge.tf,edge-tls,TLS 1.2+ with managed certificates and PQ hybrid exchange where supported,modern,info,crypto-inventory,Global HTTPS load balancer only when domain_name supplied; Cloud Run direct endpoint uses Google-managed HTTPS
+GCP-20,Legacy nginx port 8443,legacy/nginx-legacy.conf legacy/startup.sh.tftpl,runtime-tls,TLS 1.0/1.1 DES-CBC3-SHA and AES-CBC-SHA,legacy,critical,weak-tls,Isolated demo VM; firewall restricts source CIDR
+GCP-21,Legacy TLS certificate,legacy/startup.sh.tftpl,runtime-cert,RSA-1024 SHA-1 self-signed 10-year validity,legacy,critical,weak-certificate,Generated on VM startup for scan reproduction
+GCP-22,Legacy MySQL 5.7,infra/legacy.tf legacy/startup.sh.tftpl,runtime-db,MySQL 5.7 EOL on TCP 3306,legacy,high,exposed-service,Firewall exposure disabled by default and requires enable_legacy_exposure=true
+GCP-23,corebank.accounts.pin_md5,legacy/mysql-seed.sql,data,MD5 PIN hashes,legacy,high,weak-hash,Synthetic rows retained from source project
+GCP-24,corebank.card_vault.pan_3des,legacy/mysql-seed.sql,data,3DES encrypted PAN fixture,legacy,high,weak-cipher,Synthetic rows retained from source project
+GCP-25,LegacyCore MD5,src/Nimbus.LegacyCore/Program.cs,code,MD5,legacy,high,weak-hash,Intentional weak checksum fixture
+GCP-26,LegacyCore SHA-1,src/Nimbus.LegacyCore/Program.cs,code,SHA-1,legacy,medium,weak-hash,Intentional weak batch fingerprint fixture
+GCP-27,LegacyCore TLS client,src/Nimbus.LegacyCore/Program.cs,code,"TLS 1.0/1.1, 3DES cipher preference and accept-any-certificate callback",legacy,critical,weak-tls,Connection disabled by default; NIMBUS_LEGACY_CONNECT=1 opts into a controlled scan
+GCP-28,LegacyCore keystore password,src/Nimbus.LegacyCore/Program.cs,code,Hardcoded synthetic password,legacy,high,hardcoded-secret,Intentional scanner fixture; never use outside demo
+GCP-29,Payment API checkout,src/Nimbus.PaymentApi/Program.cs,code,SHA-256 HMAC-SHA256 and KMS ECDSA P-256,modern-and-quantum-vulnerable,medium,pqc-migration,Classical ECDSA signature is quantum-vulnerable; HMAC and SHA-256 remain modern
+GCP-30,Webhook signature verification,src/Nimbus.WebhookReceiver/Program.cs,code,HMAC-SHA256 fixed-time compare,modern,info,crypto-inventory,Raw request body authenticated before acceptance
+GCP-31,QuickExport handler,src/Nimbus.QuickExport/Program.cs,code,No authentication,legacy,high,unauthenticated-endpoint,Only synthetic merchant data; public endpoint deliberately reproduces original issue
+GCP-32,Cloud KMS ML-DSA and load-balancer ML-KEM,infra/security-data.tf infra/edge.tf,cloud-pqc,ML-DSA-65 and X25519MLKEM768 hybrid TLS key exchange,post-quantum,info,pqc-inventory,ML-DSA protects signatures; X25519MLKEM768 protects TLS key establishment on supported frontends

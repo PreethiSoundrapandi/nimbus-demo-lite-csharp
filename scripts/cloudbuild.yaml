@@ -1,0 +1,19 @@
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ['build', '-f', 'src/Nimbus.PaymentApi/Dockerfile', '-t', '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/payment:latest', '.']
+  - name: gcr.io/cloud-builders/docker
+    args: ['push', '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/payment:latest']
+  - name: gcr.io/cloud-builders/docker
+    args: ['build', '-f', 'src/Nimbus.WebhookReceiver/Dockerfile', '-t', '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/webhook:latest', '.']
+  - name: gcr.io/cloud-builders/docker
+    args: ['push', '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/webhook:latest']
+  - name: gcr.io/cloud-builders/docker
+    args: ['build', '-f', 'src/Nimbus.QuickExport/Dockerfile', '-t', '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/export:latest', '.']
+  - name: gcr.io/cloud-builders/docker
+    args: ['push', '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/export:latest']
+images:
+  - '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/payment:latest'
+  - '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/webhook:latest'
+  - '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/export:latest'
+options:
+  logging: CLOUD_LOGGING_ONLY
