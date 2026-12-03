@@ -1,0 +1,12 @@
+C:\Users\HP\Documents\nimbus-demo-lite-csharp-main\src\Nimbus.Shared\obj\Release\net10.0\Nimbus.Shared.csproj.AssemblyReference.cache
+C:\Users\HP\Documents\nimbus-demo-lite-csharp-main\src\Nimbus.Shared\obj\Release\net10.0\Nimbus.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\HP\Documents\nimbus-demo-lite-csharp-main\src\Nimbus.Shared\obj\Release\net10.0\Nimbus.Shared.AssemblyInfoInputs.cache
+C:\Users\HP\Documents\nimbus-demo-lite-csharp-main\src\Nimbus.Shared\obj\Release\net10.0\Nimbus.Shared.AssemblyInfo.cs
+C:\Users\HP\Documents\nimbus-demo-lite-csharp-main\src\Nimbus.Shared\obj\Release\net10.0\Nimbus.Shared.csproj.CoreCompileInputs.cache
+C:\Users\HP\Documents\nimbus-demo-lite-csharp-main\src\Nimbus.Shared\bin\Release\net10.0\Nimbus.Shared.deps.json
+C:\Users\HP\Documents\nimbus-demo-lite-csharp-main\src\Nimbus.Shared\bin\Release\net10.0\Nimbus.Shared.dll
+C:\Users\HP\Documents\nimbus-demo-lite-csharp-main\src\Nimbus.Shared\bin\Release\net10.0\Nimbus.Shared.pdb
+C:\Users\HP\Documents\nimbus-demo-lite-csharp-main\src\Nimbus.Shared\obj\Release\net10.0\Nimbus.Shared.dll
+C:\Users\HP\Documents\nimbus-demo-lite-csharp-main\src\Nimbus.Shared\obj\Release\net10.0\refint\Nimbus.Shared.dll
+C:\Users\HP\Documents\nimbus-demo-lite-csharp-main\src\Nimbus.Shared\obj\Release\net10.0\Nimbus.Shared.pdb
+C:\Users\HP\Documents\nimbus-demo-lite-csharp-main\src\Nimbus.Shared\obj\Release\net10.0\ref\Nimbus.Shared.dll
