@@ -1,0 +1,14 @@
+C:\Users\HP\Documents\nimbus-demo-lite-csharp-main\src\Nimbus.LegacyCore\obj\Release\net10.0\Nimbus.LegacyCore.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\HP\Documents\nimbus-demo-lite-csharp-main\src\Nimbus.LegacyCore\obj\Release\net10.0\Nimbus.LegacyCore.AssemblyInfoInputs.cache
+C:\Users\HP\Documents\nimbus-demo-lite-csharp-main\src\Nimbus.LegacyCore\obj\Release\net10.0\Nimbus.LegacyCore.AssemblyInfo.cs
+C:\Users\HP\Documents\nimbus-demo-lite-csharp-main\src\Nimbus.LegacyCore\obj\Release\net10.0\Nimbus.LegacyCore.csproj.CoreCompileInputs.cache
+C:\Users\HP\Documents\nimbus-demo-lite-csharp-main\src\Nimbus.LegacyCore\bin\Release\net10.0\Nimbus.LegacyCore.exe
+C:\Users\HP\Documents\nimbus-demo-lite-csharp-main\src\Nimbus.LegacyCore\bin\Release\net10.0\Nimbus.LegacyCore.deps.json
+C:\Users\HP\Documents\nimbus-demo-lite-csharp-main\src\Nimbus.LegacyCore\bin\Release\net10.0\Nimbus.LegacyCore.runtimeconfig.json
+C:\Users\HP\Documents\nimbus-demo-lite-csharp-main\src\Nimbus.LegacyCore\bin\Release\net10.0\Nimbus.LegacyCore.dll
+C:\Users\HP\Documents\nimbus-demo-lite-csharp-main\src\Nimbus.LegacyCore\bin\Release\net10.0\Nimbus.LegacyCore.pdb
+C:\Users\HP\Documents\nimbus-demo-lite-csharp-main\src\Nimbus.LegacyCore\obj\Release\net10.0\Nimbus.LegacyCore.dll
+C:\Users\HP\Documents\nimbus-demo-lite-csharp-main\src\Nimbus.LegacyCore\obj\Release\net10.0\refint\Nimbus.LegacyCore.dll
+C:\Users\HP\Documents\nimbus-demo-lite-csharp-main\src\Nimbus.LegacyCore\obj\Release\net10.0\Nimbus.LegacyCore.pdb
+C:\Users\HP\Documents\nimbus-demo-lite-csharp-main\src\Nimbus.LegacyCore\obj\Release\net10.0\Nimbus.LegacyCore.genruntimeconfig.cache
+C:\Users\HP\Documents\nimbus-demo-lite-csharp-main\src\Nimbus.LegacyCore\obj\Release\net10.0\ref\Nimbus.LegacyCore.dll
